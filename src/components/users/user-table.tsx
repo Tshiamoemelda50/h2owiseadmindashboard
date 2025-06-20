@@ -95,11 +95,15 @@ export function UserTable() {
 									} hover:bg-muted/50`}
 								>
 									<td className="py-3 px-4">
-										<div className="flex items-center gap-3">
+										<div className="flex items-center gap-2">
 											<div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold">
 												{user.avatar}
 											</div>
-											<span className="font-medium">{user.name}</span>
+											<span className="font-medium text-[#495057] dark:text-[#F8F9FA] flex items-center gap-2">
+												{/* Optionally add a user icon for visual consistency */}
+												{/* <User className="w-4 h-4 text-[#00B4D8] dark:text-[#CAF0F8] opacity-60 mr-1" /> */}
+												{user.name}
+											</span>
 										</div>
 									</td>
 									<td className="py-3 px-4">{user.email}</td>
