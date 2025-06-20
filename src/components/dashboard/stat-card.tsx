@@ -44,7 +44,7 @@ export function StatCard({ title, value, className }: StatCardProps) {
         <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#00B4D8]/20 dark:bg-[#0077B6]/30 shadow-md">
           <Users className="w-5 h-5 text-[#0077B6] dark:text-[#CAF0F8]" />
         </div>
-        <CardTitle className="text-xs font-semibold text-[#0077B6] dark:text-[#CAF0F8] flex items-center gap-1">
+        <CardTitle className="text-base font-extrabold tracking-wide text-[#0077B6] dark:text-[#CAF0F8] flex items-center gap-1">
           {title}
           <span className="ml-1 group relative cursor-pointer">
             <Info className="w-3 h-3 text-[#00B4D8] dark:text-[#90e0ef] opacity-70" />
@@ -56,11 +56,11 @@ export function StatCard({ title, value, className }: StatCardProps) {
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-0 p-0 min-h-0">
         <div className="flex items-end gap-2">
-          <span className="text-2xl font-extrabold text-[#0077B6] dark:text-[#CAF0F8] drop-shadow">
+          <span className="text-4xl font-extrabold text-[#0077B6] dark:text-[#CAF0F8] drop-shadow">
             {animatedTotal.toLocaleString()}
           </span>
           {active && (
-            <span className="text-xs font-bold text-[#00B4D8] dark:text-[#90e0ef] bg-[#CAF0F8]/60 dark:bg-[#0077B6]/40 px-2 py-0.5 rounded-lg shadow-sm">
+            <span className="text-base font-bold text-[#00B4D8] dark:text-[#90e0ef] bg-[#CAF0F8]/60 dark:bg-[#0077B6]/40 px-2 py-0.5 rounded-lg shadow-sm">
               Active: {animatedActive.toLocaleString()}
             </span>
           )}

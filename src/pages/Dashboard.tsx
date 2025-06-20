@@ -65,7 +65,7 @@ export default function Dashboard() {
             {/* Users Stats */}
             <div className="lg:col-span-6 flex flex-col gap-6">
               <StatCard
-                title="Total No of Users: No of Active Users:"
+                title="Users"
                 value="3581       2395"
               />
               <AreaUsage
