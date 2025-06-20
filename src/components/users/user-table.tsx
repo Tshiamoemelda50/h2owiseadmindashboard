@@ -7,6 +7,8 @@ const users = [
 		id: 1,
 		name: "Unathi Mtolo",
 		email: "unathi@example.com",
+		gender: "Female",
+		area: "KaMagugu",
 		role: "Admin",
 		status: "Active",
 		lastLogin: "Today at 10:30 AM",
@@ -16,6 +18,8 @@ const users = [
 		id: 2,
 		name: "John Smith",
 		email: "john@example.com",
+		gender: "Male",
+		area: "West Acres",
 		role: "User",
 		status: "Active",
 		lastLogin: "Yesterday at 3:45 PM",
@@ -25,6 +29,8 @@ const users = [
 		id: 3,
 		name: "Sarah Johnson",
 		email: "sarah@example.com",
+		gender: "Female",
+		area: "Stonehenge",
 		role: "Manager",
 		status: "Active",
 		lastLogin: "Apr 20, 2023 at 9:15 AM",
@@ -34,6 +40,8 @@ const users = [
 		id: 4,
 		name: "Michael Brown",
 		email: "michael@example.com",
+		gender: "Male",
+		area: "Whiteriver",
 		role: "User",
 		status: "Inactive",
 		lastLogin: "Mar 15, 2023 at 11:20 AM",
@@ -43,6 +51,8 @@ const users = [
 		id: 5,
 		name: "Emily Wilson",
 		email: "emily@example.com",
+		gender: "Female",
+		area: "KaMagugu",
 		role: "User",
 		status: "Active",
 		lastLogin: "Today at 8:05 AM",
@@ -79,6 +89,8 @@ export function UserTable() {
 						<thead>
 							<tr className="border-b bg-muted/30">
 								<th className="text-left py-3 px-4">Name</th>
+								<th className="text-left py-3 px-4">Gender</th>
+								<th className="text-left py-3 px-4">Area</th>
 								<th className="text-left py-3 px-4">Email</th>
 								<th className="text-left py-3 px-4">Role</th>
 								<th className="text-left py-3 px-4">Status</th>
@@ -106,6 +118,8 @@ export function UserTable() {
 											</span>
 										</div>
 									</td>
+									<td className="py-3 px-4">{user.gender}</td>
+									<td className="py-3 px-4">{user.area}</td>
 									<td className="py-3 px-4">{user.email}</td>
 									<td className="py-3 px-4">
 										<span
