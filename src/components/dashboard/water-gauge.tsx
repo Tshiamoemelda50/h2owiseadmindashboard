@@ -31,18 +31,16 @@ export function WaterGauge({ title, value, percentage, subtitle, className }: Wa
       <CheckCircle className="w-4 h-4 mr-1 text-[#38b000]" />
     ) : (
       <AlertTriangle className="w-4 h-4 mr-1 text-[#d90429]" />
-    );
-  return (
-    <Card className={cn("glass-card p-6 shadow-xl backdrop-blur-lg", className)}>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-lg font-extrabold text-[#0077B6] dark:text-[#CAF0F8] tracking-wide">
+    );  return (
+    <Card className={cn("glass-card shadow-xl backdrop-blur-lg", className)}>
+      <CardHeader className="pb-0 pt-2 px-3">
+        <CardTitle className="text-base font-bold text-[#0077B6] dark:text-[#CAF0F8] tracking-wide">
           {title}
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex flex-row items-center gap-8 justify-between">
-          {/* Gauge */}
-          <div className="relative w-28 h-28 flex-shrink-0">
+      <CardContent className="space-y-2 px-3 pb-3">
+        <div className="flex flex-row items-center gap-4 justify-between">
+          {/* Gauge */}          <div className="relative w-20 h-20 flex-shrink-0">
             <svg className="w-full h-full" viewBox="0 0 100 100">
               <circle
                 cx="50"
@@ -86,11 +84,10 @@ export function WaterGauge({ title, value, percentage, subtitle, className }: Wa
           </div>
           {/* Value and Status */}
           <div className="flex flex-col items-start gap-2 flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-3xl font-extrabold text-[#0077B6] dark:text-[#CAF0F8] drop-shadow-lg whitespace-nowrap">
+            <div className="flex items-center gap-2">              <span className="text-2xl font-extrabold text-[#0077B6] dark:text-[#CAF0F8] drop-shadow-lg whitespace-nowrap">
                 {value}
               </span>
-              <span className="text-base font-semibold text-[#495057] dark:text-[#F8F9FA] bg-white/60 dark:bg-[#212529]/60 px-2 py-0.5 rounded-full shadow-sm ml-2">
+              <span className="text-sm font-semibold text-[#495057] dark:text-[#F8F9FA] bg-white/60 dark:bg-[#212529]/60 px-2 py-0.5 rounded-full shadow-sm ml-2">
                 {percentage}%
               </span>
             </div>

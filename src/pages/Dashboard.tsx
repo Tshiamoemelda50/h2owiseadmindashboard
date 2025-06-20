@@ -31,9 +31,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div
-      className="flex h-screen text-[#495057] dark:text-[#F8F9FA] bg-gradient-to-br from-[#CAF0F8] to-[#F8F9FA] dark:from-[#212529] dark:to-[#0077B6] transition-colors duration-300"
-    >
+    <div className="flex h-screen text-[#495057] dark:text-[#F8F9FA] bg-gradient-to-br from-[#CAF0F8] to-[#F8F9FA] dark:from-[#212529] dark:to-[#0077B6] transition-colors duration-300">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
@@ -66,91 +64,69 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8">
             {/* Users Stats */}
             <div className="lg:col-span-6 flex flex-col gap-6">
-              <div className="glass-card">
-                <StatCard
-                  title="Total No of Users: No of Active Users:"
-                  value="3581       2395"
-                />
-              </div>
-              <div className="glass-card">
-                <AreaUsage
-                  title="Water usage per Area:"
-                  areas={areaData}
-                  statusLabel="Water usage status"
-                  statusValue="Abnormal water usage"
-                  className="p-4"
-                />
-              </div>
+              <StatCard
+                title="Total No of Users: No of Active Users:"
+                value="3581       2395"
+              />
+              <AreaUsage
+                title="Water usage per Area:"
+                areas={areaData}
+                statusLabel="Water usage status"
+                statusValue="Abnormal water usage"
+              />
               {/* Geographical Usage Heatmap */}
-              <div className="glass-card">
-                <GeoUsageHeatmap />
-              </div>
+              <GeoUsageHeatmap />
             </div>
             {/* Water Usage */}
             <div className="lg:col-span-6 flex flex-col gap-6">
-              <div className="glass-card h-full">
-                <WaterGauge
-                  title="Water Usage"
-                  value="1,345,600L"
-                  percentage={75}
-                  subtitle="Last status"
-                  className="h-full"
-                />
-              </div>
+              <WaterGauge
+                title="Water Usage"
+                value="1,345,600L"
+                percentage={75}
+                subtitle="Last status"
+              />
               {/* Usage Chart */}
-              <div className="glass-card h-full">
-                <UsageChart
-                  title="Usage Overview"
-                  data={chartData}
-                />
-              </div>
+              <UsageChart
+                title="Usage Overview"
+                data={chartData}
+              />
             </div>
             {/* Users Management */}
             <div className="lg:col-span-3">
-              <div className="glass-card h-full">
-                <ActionCard
-                  title="Users:"
-                  buttons={[
-                    { label: "Add", onClick: () => alert("Add users") },
-                    { label: "Remove", onClick: () => alert("Remove users") },
-                    { label: "Manage", onClick: () => alert("Manage users") }
-                  ]}
-                />
-              </div>
+              <ActionCard
+                title="Users:"
+                buttons={[
+                  { label: "Add", onClick: () => alert("Add users") },
+                  { label: "Remove", onClick: () => alert("Remove users") },
+                  { label: "Manage", onClick: () => alert("Manage users") }
+                ]}
+              />
             </div>
             {/* Meter Management */}
             <div className="lg:col-span-3">
-              <div className="glass-card h-full">
-                <ActionCard
-                  title="Meter ID:"
-                  buttons={[
-                    { label: "Add", onClick: () => alert("Add meter") },
-                    { label: "Manage", onClick: () => alert("Manage meter") }
-                  ]}
-                />
-              </div>
+              <ActionCard
+                title="Meter ID:"
+                buttons={[
+                  { label: "Add", onClick: () => alert("Add meter") },
+                  { label: "Manage", onClick: () => alert("Manage meter") }
+                ]}
+              />
             </div>
             {/* Notification */}
             <div className="lg:col-span-6">
-              <div className="glass-card h-full">
-                <NotificationCard
-                  title="Notification"
-                  message="View each household's water consumption"
-                  buttonText="View"
-                  onClick={() => alert("View notifications")}
-                  className="h-full"
-                />
-              </div>
+              <NotificationCard
+                title="Notification"
+                message="View each household's water consumption"
+                buttonText="View"
+                onClick={() => alert("View notifications")}
+              />
             </div>
             {/* Map */}
             <div className="lg:col-span-6">
-              <div className="glass-card h-full">
-                <MapOverview
-                  title="Map Overview"
-                  imageSrc="/lovable-uploads/25ad2387-db9c-49b5-8d08-c7d0a1176d86.png"
-                  className="h-full"
-                />
-              </div>
+              <MapOverview
+                title="Map Overview"
+                imageSrc="/lovable-uploads/25ad2387-db9c-49b5-8d08-c7d0a1176d86.png"
+              />
             </div>
           </div>
         </main>
