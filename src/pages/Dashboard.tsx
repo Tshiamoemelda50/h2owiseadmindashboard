@@ -31,7 +31,7 @@ export default function Dashboard() {
 
   return (
     <div
-      className="flex h-screen text-[#212529] dark:text-[#F8F9FA] bg-gradient-to-br from-[#CAF0F8] to-[#F8F9FA] dark:from-[#212529] dark:to-[#0077B6] transition-colors duration-300"
+      className="flex h-screen text-[#495057] dark:text-[#F8F9FA] bg-gradient-to-br from-[#CAF0F8] to-[#F8F9FA] dark:from-[#212529] dark:to-[#0077B6] transition-colors duration-300"
     >
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -45,7 +45,7 @@ export default function Dashboard() {
             />
             <div>
               <h1 className="text-lg font-extrabold text-[#0077B6] dark:text-[#CAF0F8]">Hi, Unathi 👋</h1>
-              <p className="text-xs text-[#00B4D8] dark:text-[#90e0ef] font-medium">Welcome to your water dashboard</p>
+              <p className="text-xs text-[#00B4D8] dark:text-[#90e0ef] font-medium">Welcome to your H2OWise dashboard</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -64,17 +64,25 @@ export default function Dashboard() {
         <main className="flex-1 overflow-auto p-6 md:p-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8">
             {/* Users Stats */}
-            <div className="lg:col-span-6">
-              <div className="glass-card h-full">
+            <div className="lg:col-span-6 flex flex-col gap-6">
+              <div className="glass-card">
                 <StatCard
                   title="Total No of Users: No of Active Users:"
                   value="3581       2395"
-                  className="h-full"
+                />
+              </div>
+              <div className="glass-card">
+                <AreaUsage
+                  title="Water usage per Area:"
+                  areas={areaData}
+                  statusLabel="Water usage status"
+                  statusValue="Abnormal water usage"
+                  className="p-4"
                 />
               </div>
             </div>
             {/* Water Usage */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 flex flex-col gap-6">
               <div className="glass-card h-full">
                 <WaterGauge
                   title="Water Usage"
@@ -82,6 +90,13 @@ export default function Dashboard() {
                   percentage={75}
                   subtitle="Last status"
                   className="h-full"
+                />
+              </div>
+              {/* Usage Chart */}
+              <div className="glass-card h-full">
+                <UsageChart
+                  title="Usage Overview"
+                  data={chartData}
                 />
               </div>
             </div>
@@ -107,26 +122,6 @@ export default function Dashboard() {
                     { label: "Add", onClick: () => alert("Add meter") },
                     { label: "Manage", onClick: () => alert("Manage meter") }
                   ]}
-                />
-              </div>
-            </div>
-            {/* Area Usage */}
-            <div className="lg:col-span-6">
-              <div className="glass-card h-full">
-                <AreaUsage
-                  title="Water usage per Area:"
-                  areas={areaData}
-                  statusLabel="Water usage status"
-                  statusValue="Abnormal water usage"
-                />
-              </div>
-            </div>
-            {/* Usage Chart */}
-            <div className="lg:col-span-6">
-              <div className="glass-card h-full">
-                <UsageChart
-                  title="Usage Overview"
-                  data={chartData}
                 />
               </div>
             </div>
