@@ -1,11 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Users, UserCheck, Shield } from "lucide-react";
+import { Users, UserCheck, Shield, Wrench, User } from "lucide-react";
 
 const groups = [
-	{ name: "Administrators", count: 5, percentage: 15, icon: Shield },
-	{ name: "Managers", count: 12, percentage: 35, icon: UserCheck },
-	{ name: "Users", count: 45, percentage: 50, icon: Users },
+	{ name: "Admins", count: 5, percentage: 10, icon: Shield },
+	{ name: "Technicians", count: 15, percentage: 30, icon: Wrench },
+	{ name: "Customers", count: 30, percentage: 60, icon: User },
 ];
 
 export function UserGroups() {
