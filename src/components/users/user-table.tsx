@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { MoreVertical, Mail, User } from "lucide-react";
@@ -61,6 +62,22 @@ const users = [
 ];
 
 export function UserTable() {
+	const [selected, setSelected] = useState<number[]>([]);
+
+	const allSelected = selected.length === users.length && users.length > 0;
+	const isIndeterminate = selected.length > 0 && selected.length < users.length;
+
+	const toggleSelectAll = () => {
+		if (allSelected) setSelected([]);
+		else setSelected(users.map((u) => u.id));
+	};
+
+	const toggleSelect = (id: number) => {
+		setSelected((prev) =>
+			prev.includes(id) ? prev.filter((sid) => sid !== id) : [...prev, id]
+		);
+	};
+
 	return (
 		<Card className="shadow-md">
 			<CardHeader className="flex flex-row items-center justify-between">
@@ -73,7 +90,7 @@ export function UserTable() {
 					</CardDescription>
 				</div>
 				<div className="space-x-2">
-					<Button variant="outline" size="sm">
+					<Button variant="outline" size="sm" disabled={selected.length === 0}>
 						<Mail className="h-4 w-4 mr-2" />
 						Email Selected
 					</Button>
@@ -88,6 +105,17 @@ export function UserTable() {
 					<table className="w-full">
 						<thead>
 							<tr className="border-b bg-muted/30">
+								<th className="py-3 px-4">
+									<input
+										type="checkbox"
+										checked={allSelected}
+										ref={(el) => {
+											if (el) el.indeterminate = isIndeterminate;
+										}}
+										onChange={toggleSelectAll}
+										aria-label="Select all users"
+									/>
+								</th>
 								<th className="text-left py-3 px-4">Name</th>
 								<th className="text-left py-3 px-4">Gender</th>
 								<th className="text-left py-3 px-4">Area</th>
@@ -107,13 +135,19 @@ export function UserTable() {
 									} hover:bg-muted/50`}
 								>
 									<td className="py-3 px-4">
+										<input
+											type="checkbox"
+											checked={selected.includes(user.id)}
+											onChange={() => toggleSelect(user.id)}
+											aria-label={`Select user ${user.name}`}
+										/>
+									</td>
+									<td className="py-3 px-4">
 										<div className="flex items-center gap-2">
 											<div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold">
 												{user.avatar}
 											</div>
 											<span className="font-medium text-[#495057] dark:text-[#F8F9FA] flex items-center gap-2">
-												{/* Optionally add a user icon for visual consistency */}
-												{/* <User className="w-4 h-4 text-[#00B4D8] dark:text-[#CAF0F8] opacity-60 mr-1" /> */}
 												{user.name}
 											</span>
 										</div>
