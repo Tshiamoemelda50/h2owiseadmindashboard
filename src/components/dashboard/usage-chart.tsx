@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { BarChart, Bar } from "recharts";
 import { BarChart as BarChartIcon, LineChart as LineChartIcon } from "lucide-react";
+import { Droplet } from "lucide-react";
 
 const mockData = {
   daily: [
@@ -48,11 +49,14 @@ export function UsageChart({ title, data, className }: UsageChartProps) {
 
   return (
     <Card className={cn("glass-card p-4", className)}>
-      <CardHeader className="pb-2 flex flex-row items-center justify-between">
-        <CardTitle className="text-md font-semibold text-[#0077B6] dark:text-[#CAF0F8]">
+      <CardHeader className="pb-1 flex flex-row items-center gap-2 min-h-0">
+        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#00B4D8]/20 dark:bg-[#0077B6]/30 shadow-md">
+          <Droplet className="w-5 h-5 text-[#0077B6] dark:text-[#CAF0F8]" />
+        </div>
+        <CardTitle className="text-base font-extrabold tracking-wide text-[#0077B6] dark:text-[#CAF0F8] flex items-center gap-1">
           {title}
         </CardTitle>
-        <div className="flex gap-2">
+        <div className="ml-auto flex gap-2">
           <button
             className={`px-2 py-1 rounded text-xs font-medium ${range === 'daily' ? 'bg-[#00B4D8] text-white' : 'bg-[#CAF0F8] text-[#0077B6]'}`}
             onClick={() => setRange('daily')}

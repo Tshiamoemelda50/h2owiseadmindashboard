@@ -10,6 +10,7 @@ import { ActionCard } from "@/components/dashboard/action-card";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import GeoUsageHeatmap from "@/components/dashboard/geo-usage-heatmap";
+import LeakAlertTrends from "@/components/dashboard/leak-alert-trends";
 
 export default function Dashboard() {
   // Mock data for the usage chart
@@ -90,6 +91,8 @@ export default function Dashboard() {
                 title="Usage Overview"
                 data={chartData}
               />
+              {/* Leak Alert Trends */}
+              <LeakAlertTrends />
             </div>
             {/* Users Management */}
             <div className="lg:col-span-3">
