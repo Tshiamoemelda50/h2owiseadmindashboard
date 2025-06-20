@@ -11,6 +11,9 @@ import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import GeoUsageHeatmap from "@/components/dashboard/geo-usage-heatmap";
 import LeakAlertTrends from "@/components/dashboard/leak-alert-trends";
+import { FaultStatusBreakdown } from "@/components/dashboard/fault-status-breakdown";
+import { OverallPaymentStatus } from "@/components/dashboard/overall-payment-status";
+import { BillingCycleStatus } from "@/components/dashboard/billing-cycle-status";
 
 export default function Dashboard() {
   // Mock data for the usage chart
@@ -94,26 +97,18 @@ export default function Dashboard() {
               {/* Leak Alert Trends */}
               <LeakAlertTrends />
             </div>
-            {/* Users Management */}
+           
+            {/* Fault Status Breakdown */}
             <div className="lg:col-span-3">
-              <ActionCard
-                title="Users:"
-                buttons={[
-                  { label: "Add", onClick: () => alert("Add users") },
-                  { label: "Remove", onClick: () => alert("Remove users") },
-                  { label: "Manage", onClick: () => alert("Manage users") }
-                ]}
-              />
+              <FaultStatusBreakdown />
             </div>
-            {/* Meter Management */}
+            {/* Overall Payment Status */}
             <div className="lg:col-span-3">
-              <ActionCard
-                title="Meter ID:"
-                buttons={[
-                  { label: "Add", onClick: () => alert("Add meter") },
-                  { label: "Manage", onClick: () => alert("Manage meter") }
-                ]}
-              />
+              <OverallPaymentStatus />
+            </div>
+            {/* Billing Cycle Status */}
+            <div className="lg:col-span-3">
+              <BillingCycleStatus />
             </div>
             {/* Notification */}
             <div className="lg:col-span-6">
@@ -122,13 +117,6 @@ export default function Dashboard() {
                 message="View each household's water consumption"
                 buttonText="View"
                 onClick={() => alert("View notifications")}
-              />
-            </div>
-            {/* Map */}
-            <div className="lg:col-span-6">
-              <MapOverview
-                title="Map Overview"
-                imageSrc="/lovable-uploads/25ad2387-db9c-49b5-8d08-c7d0a1176d86.png"
               />
             </div>
           </div>
