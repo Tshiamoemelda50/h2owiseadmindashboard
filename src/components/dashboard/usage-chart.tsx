@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
@@ -14,9 +13,9 @@ interface UsageChartProps {
 
 export function UsageChart({ title, data, className }: UsageChartProps) {
   return (
-    <Card className={cn(className)}>
+    <Card className={cn("glass-card p-4", className)}>
       <CardHeader className="pb-2">
-        <CardTitle className="text-md font-medium text-primary">
+        <CardTitle className="text-md font-semibold text-[#0077B6] dark:text-[#CAF0F8]">
           {title}
         </CardTitle>
       </CardHeader>
@@ -29,21 +28,21 @@ export function UsageChart({ title, data, className }: UsageChartProps) {
                 dataKey="time" 
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 12 }}
+                tick={{ fontSize: 12, fill: '#0077B6' }}
               />
               <YAxis 
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 12 }}
+                tick={{ fontSize: 12, fill: '#0077B6' }}
               />
-              <Tooltip />
+              <Tooltip contentStyle={{ background: '#CAF0F8', color: '#0077B6', borderRadius: 8, border: '1px solid #00B4D8' }} />
               <Line
                 type="monotone"
                 dataKey="value"
-                stroke="hsl(var(--primary))"
-                strokeWidth={2}
-                dot={{ r: 4 }}
-                activeDot={{ r: 6 }}
+                stroke="#00B4D8"
+                strokeWidth={3}
+                dot={{ r: 4, fill: '#0077B6' }}
+                activeDot={{ r: 6, fill: '#00B4D8' }}
               />
             </LineChart>
           </ResponsiveContainer>

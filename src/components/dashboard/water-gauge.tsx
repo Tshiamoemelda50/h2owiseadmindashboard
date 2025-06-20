@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
@@ -13,9 +12,9 @@ interface WaterGaugeProps {
 
 export function WaterGauge({ title, value, percentage, subtitle, className }: WaterGaugeProps) {
   return (
-    <Card className={cn(className)}>
+    <Card className={cn("glass-card p-4", className)}>
       <CardHeader className="pb-2">
-        <CardTitle className="text-2xl font-bold text-primary">
+        <CardTitle className="text-lg font-bold text-[#0077B6] dark:text-[#CAF0F8]">
           {title}
         </CardTitle>
       </CardHeader>
@@ -28,34 +27,35 @@ export function WaterGauge({ title, value, percentage, subtitle, className }: Wa
                 cy="50"
                 r="45"
                 fill="none"
-                stroke="currentColor"
+                stroke="#00B4D8"
                 strokeWidth="10"
                 strokeLinecap="round"
-                className="text-muted opacity-20"
+                className="opacity-20"
               />
               <circle
                 cx="50"
                 cy="50"
                 r="45"
                 fill="none"
-                stroke="currentColor"
+                stroke="#0077B6"
                 strokeWidth="10"
                 strokeLinecap="round"
                 strokeDasharray={`${percentage * 2.83} 283`}
                 strokeDashoffset="0"
-                className="text-primary transform -rotate-90 origin-center"
+                className="transition-all duration-500"
+                style={{ transform: "rotate(-90deg)", transformOrigin: "50% 50%" }}
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-3 h-12 bg-primary rounded-full transform -translate-y-2"></div>
+              <div className="text-2xl font-bold text-[#0077B6] dark:text-[#CAF0F8]">{value}</div>
             </div>
           </div>
-          <div>
-            <div className="text-3xl font-bold">{value}</div>
-            {subtitle && <div className="text-sm text-muted-foreground">{subtitle}</div>}
+          <div className="flex flex-col gap-1">
+            <span className="text-lg font-semibold text-[#212529] dark:text-[#F8F9FA]">{percentage}%</span>
+            {subtitle && <span className="text-xs text-[#00B4D8] dark:text-[#90e0ef]">{subtitle}</span>}
           </div>
         </div>
-        <Progress value={percentage} className="h-2" />
+        <Progress value={percentage} className="h-2 bg-[#CAF0F8] dark:bg-[#212529]" />
       </CardContent>
     </Card>
   );
