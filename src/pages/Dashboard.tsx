@@ -9,6 +9,7 @@ import { MapOverview } from "@/components/dashboard/map-overview";
 import { ActionCard } from "@/components/dashboard/action-card";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import GeoUsageHeatmap from "@/components/dashboard/geo-usage-heatmap";
 
 export default function Dashboard() {
   // Mock data for the usage chart
@@ -79,6 +80,10 @@ export default function Dashboard() {
                   statusValue="Abnormal water usage"
                   className="p-4"
                 />
+              </div>
+              {/* Geographical Usage Heatmap */}
+              <div className="glass-card">
+                <GeoUsageHeatmap />
               </div>
             </div>
             {/* Water Usage */}
