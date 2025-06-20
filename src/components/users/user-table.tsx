@@ -1,7 +1,19 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+	Card,
+	CardContent,
+	CardHeader,
+	CardTitle,
+	CardDescription,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MoreVertical, Mail, User } from "lucide-react";
+import {
+	MoreVertical,
+	Mail,
+	User,
+	Filter,
+	ChevronDown,
+} from "lucide-react";
 
 const users = [
 	{
@@ -61,15 +73,57 @@ const users = [
 	},
 ];
 
+const genderOptions = ["All", "Male", "Female"];
+const areaOptions = [
+	"All",
+	...Array.from(new Set(users.map((u) => u.area))),
+];
+const statusOptions = ["All", "Active", "Inactive"];
+const sortOptions = [
+	{ label: "Name (A-Z)", value: "name-asc" },
+	{ label: "Name (Z-A)", value: "name-desc" },
+	{ label: "Last Login (Newest)", value: "login-desc" },
+	{ label: "Last Login (Oldest)", value: "login-asc" },
+];
+
+function compareLogin(a, b, asc = true) {
+	return asc
+		? a.lastLogin.localeCompare(b.lastLogin)
+		: b.lastLogin.localeCompare(a.lastLogin);
+}
+
 export function UserTable() {
 	const [selected, setSelected] = useState<number[]>([]);
+	const [gender, setGender] = useState("All");
+	const [area, setArea] = useState("All");
+	const [status, setStatus] = useState("All");
+	const [sort, setSort] = useState("name-asc");
 
-	const allSelected = selected.length === users.length && users.length > 0;
-	const isIndeterminate = selected.length > 0 && selected.length < users.length;
+	// Filtering
+	let filteredUsers = users.filter((u) =>
+		(gender === "All" || u.gender === gender) &&
+		(area === "All" || u.area === area) &&
+		(status === "All" || u.status === status)
+	);
+
+	// Sorting
+	filteredUsers = [...filteredUsers].sort((a, b) => {
+		if (sort === "name-asc") return a.name.localeCompare(b.name);
+		if (sort === "name-desc") return b.name.localeCompare(a.name);
+		if (sort === "login-asc") return compareLogin(a, b, true);
+		if (sort === "login-desc") return compareLogin(a, b, false);
+		return 0;
+	});
+
+	const allSelected =
+		selected.length === filteredUsers.length &&
+		filteredUsers.length > 0;
+	const isIndeterminate =
+		selected.length > 0 && selected.length < filteredUsers.length;
 
 	const toggleSelectAll = () => {
 		if (allSelected) setSelected([]);
-		else setSelected(users.map((u) => u.id));
+		else setSelected(filteredUsers.map((u) => u.id));
 	};
 
 	const toggleSelect = (id: number) => {
@@ -101,6 +155,71 @@ export function UserTable() {
 				</div>
 			</CardHeader>
 			<CardContent className="pt-2 pb-4">
+				{/* Filters and Sort */}
+				<div className="flex flex-wrap gap-3 mb-4 items-center">
+					<div className="flex items-center gap-4">
+						<Filter className="w-4 h-4 text-muted-foreground" />
+						<label className="text-xs text-muted-foreground font-semibold flex flex-col">
+							Gender
+							<select
+								className="border rounded px-2 py-1 text-sm bg-background dark:bg-[#1a1a1a]"
+								value={gender}
+								onChange={(e) => setGender(e.target.value)}
+							>
+								{genderOptions.map((opt) => (
+									<option key={opt} value={opt}>
+										{opt}
+									</option>
+								))}
+							</select>
+						</label>
+						<label className="text-xs text-muted-foreground font-semibold flex flex-col">
+							Area
+							<select
+								className="border rounded px-2 py-1 text-sm bg-background dark:bg-[#1a1a1a]"
+								value={area}
+								onChange={(e) => setArea(e.target.value)}
+							>
+								{areaOptions.map((opt) => (
+									<option key={opt} value={opt}>
+										{opt}
+									</option>
+								))}
+							</select>
+						</label>
+						<label className="text-xs text-muted-foreground font-semibold flex flex-col">
+							Status
+							<select
+								className="border rounded px-2 py-1 text-sm bg-background dark:bg-[#1a1a1a]"
+								value={status}
+								onChange={(e) => setStatus(e.target.value)}
+							>
+								{statusOptions.map((opt) => (
+									<option key={opt} value={opt}>
+										{opt}
+									</option>
+								))}
+							</select>
+						</label>
+					</div>
+					<div className="ml-auto flex items-center gap-2">
+						<label className="text-xs text-muted-foreground font-semibold flex flex-col">
+							Sort by
+							<select
+								className="border rounded px-2 py-1 text-sm bg-background dark:bg-[#1a1a1a]"
+								value={sort}
+								onChange={(e) => setSort(e.target.value)}
+							>
+								{sortOptions.map((opt) => (
+									<option key={opt.value} value={opt.value}>
+										{opt.label}
+									</option>
+								))}
+							</select>
+						</label>
+						<ChevronDown className="w-4 h-4 text-muted-foreground" />
+					</div>
+				</div>
 				<div className="overflow-x-auto">
 					<table className="w-full">
 						<thead>
@@ -127,7 +246,7 @@ export function UserTable() {
 							</tr>
 						</thead>
 						<tbody>
-							{users.map((user, idx) => (
+							{filteredUsers.map((user, idx) => (
 								<tr
 									key={user.id}
 									className={`border-b ${
