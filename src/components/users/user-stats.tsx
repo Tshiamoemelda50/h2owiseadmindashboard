@@ -1,14 +1,25 @@
-
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Users, UserCheck, UserMinus, UserPlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function UserStats() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>User Statistics</CardTitle>
+    <Card className="shadow-md">
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+          <CardTitle className="text-base font-extrabold tracking-wide text-[#0077B6] dark:text-[#CAF0F8] flex items-center gap-1">
+            User Statistics
+          </CardTitle>
+          <CardDescription className="text-muted-foreground">
+            Overview of user activity and status
+          </CardDescription>
+        </div>
+        <Button size="sm" className="flex items-center gap-1">
+          <UserPlus size={16} />
+          <span>Add User</span>
+        </Button>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-2 pb-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 bg-primary/10 rounded-lg">
             <div className="flex items-center gap-3">
