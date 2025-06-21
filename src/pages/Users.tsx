@@ -2,14 +2,18 @@ import Layout from "@/components/Layout";
 import { UserStats } from "@/components/users/user-stats";
 import { UserTable } from "@/components/users/user-table";
 import { UserGroups } from "@/components/users/user-groups";
+import { AddUserModal } from "@/components/users/add-user-modal";
+import React, { useState } from "react";
 
 export default function Users() {
+  const [addUserOpen, setAddUserOpen] = useState(false);
   return (
     <Layout>
+      <AddUserModal open={addUserOpen} onClose={() => setAddUserOpen(false)} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8">
         {/* User Stats & User Groups */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <UserStats />
+          <UserStats onAddUser={() => setAddUserOpen(true)} />
         </div>
         <div className="lg:col-span-4 flex flex-col gap-6">
           <UserGroups />

@@ -2,7 +2,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Users, UserCheck, UserMinus, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function UserStats() {
+interface UserStatsProps {
+  onAddUser?: () => void;
+}
+
+export function UserStats({ onAddUser }: UserStatsProps) {
   return (
     <Card className="shadow-md">
       <CardHeader className="flex flex-row items-center justify-between">
@@ -14,7 +18,7 @@ export function UserStats() {
             Overview of user activity and status
           </CardDescription>
         </div>
-        <Button size="sm" className="flex items-center gap-1">
+        <Button size="sm" className="flex items-center gap-1" onClick={onAddUser}>
           <UserPlus size={16} />
           <span>Add User</span>
         </Button>
