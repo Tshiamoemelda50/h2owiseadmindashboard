@@ -1,73 +1,89 @@
-# Welcome to your Lovable project
+# H2OWise Admin Dashboard
 
-## Project info
+A modern, responsive admin dashboard for managing users, billing, and analytics for the H2OWise platform.
 
-**URL**: https://lovable.dev/projects/c8f76c74-8ed8-4a21-a6c6-38f9fd92184b
+## 🚀 Features
 
-## How can I edit this code?
+- **User Management:**
+  - View, filter, and sort users by gender, area, status, and last login
+  - Bulk actions (email, edit, send notification)
+  - Add, edit, and group users
+  - Send notifications to individual users via a modern modal
+- **Billing Overview:**
+  - Track billing cycles, payment status, and invoice history
+- **Dashboard Analytics:**
+  - Usage charts, area heatmaps, leak alert trends, and more
+- **Modern UI:**
+  - Built with React, Vite, Tailwind CSS, and shadcn-ui
+  - Responsive and accessible design
 
-There are several ways of editing your application.
+## 🛠️ Tech Stack
 
-**Use Lovable**
+- [React](https://react.dev/)
+- [Vite](https://vitejs.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+- [Lucide Icons](https://lucide.dev/)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/c8f76c74-8ed8-4a21-a6c6-38f9fd92184b) and start prompting.
+## 📦 Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
+- Node.js (v18+ recommended)
+- npm (v9+ recommended)
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# 1. Clone the repository
 git clone <YOUR_GIT_URL>
+cd h2owise-admin-dashboard
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# 2. Install dependencies
+npm install
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 3. Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will be available at `http://localhost:5173` (or as shown in your terminal).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 📝 Project Structure
 
-**Use GitHub Codespaces**
+```
+├── public/                # Static assets
+├── src/
+│   ├── components/        # Reusable UI and feature components
+│   ├── hooks/             # Custom React hooks
+│   ├── lib/               # Utility functions
+│   ├── pages/             # Main page components (Dashboard, Users, Bills, etc.)
+│   └── App.tsx            # App entry point
+├── package.json           # Project metadata and scripts
+├── tailwind.config.ts     # Tailwind CSS configuration
+├── vite.config.ts         # Vite configuration
+└── ...
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## ✨ Key UI Components
+- **User Table:** Filterable, sortable, and actionable user list
+- **Send Notification Modal:** Modern dialog for sending custom notifications
+- **Billing & Analytics:** Visualize water usage, payment status, and more
 
-## What technologies are used for this project?
+## 🖥️ Development Scripts
 
-This project is built with:
+- `npm run dev` — Start the development server
+- `npm run build` — Build for production
+- `npm run preview` — Preview the production build
+- `npm run lint` — Lint the codebase
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 🌐 Deployment
 
-## How can I deploy this project?
+You can deploy this project to any static hosting provider (Vercel, Netlify, etc.) or use your preferred cloud platform.
 
-Simply open [Lovable](https://lovable.dev/projects/c8f76c74-8ed8-4a21-a6c6-38f9fd92184b) and click on Share -> Publish.
+## 📄 License
 
-## Can I connect a custom domain to my Lovable project?
+This project is for educational and demonstration purposes. Please contact the author for production/commercial use.
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+**Made with ❤️ for the H2OWise project.**
