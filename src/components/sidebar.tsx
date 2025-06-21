@@ -10,9 +10,10 @@ interface SidebarProps {
   collapsed?: boolean;
   onClose?: () => void;
   style?: React.CSSProperties;
+  navHoverHandler?: () => void;
 }
 
-export function Sidebar({ className, collapsed = false, onClose, style }: SidebarProps) {
+export function Sidebar({ className, collapsed = false, onClose, style, navHoverHandler }: SidebarProps) {
   const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: FileText, label: "Bills", href: "/bills" },
@@ -58,7 +59,7 @@ export function Sidebar({ className, collapsed = false, onClose, style }: Sideba
         {/* {!collapsed && <span className="font-bold text-lg ml-2">H2OWise</span>} */}
       </div>
       <div className="flex-1 px-2 py-4">
-        <nav className="space-y-1">
+        <nav className="space-y-1" onMouseEnter={navHoverHandler}>
           {navItems.map((item) => (
             <NavLink
               key={item.href}

@@ -10,7 +10,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "electron .",
+    "start:electron": "electron .",
     "package": "electron-builder"
   },
   "build": {
@@ -23,7 +23,8 @@
     "files": [
       "dist/**/*",
       "electron-main.cjs",
-      "logo.jpg"
+      "logo.jpg",
+      "public/**/*"
     ],
     "win": {
       "target": "nsis",
