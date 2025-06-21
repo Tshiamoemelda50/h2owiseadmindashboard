@@ -14,6 +14,8 @@ import {
 	Filter,
 	ChevronDown,
 } from "lucide-react";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { SendNotificationModal } from "./send-notification-modal";
 
 const users = [
 	{
@@ -98,6 +100,8 @@ export function UserTable() {
 	const [area, setArea] = useState("All");
 	const [status, setStatus] = useState("All");
 	const [sort, setSort] = useState("name-asc");
+	const [notifOpen, setNotifOpen] = useState(false);
+	const [notifUser, setNotifUser] = useState(null);
 
 	// Filtering
 	let filteredUsers = users.filter((u) =>
@@ -130,6 +134,16 @@ export function UserTable() {
 		setSelected((prev) =>
 			prev.includes(id) ? prev.filter((sid) => sid !== id) : [...prev, id]
 		);
+	};
+
+	const handleSendNotification = (user) => {
+		setNotifUser(user);
+		setNotifOpen(true);
+	};
+
+	const handleSend = async (title, body) => {
+		// TODO: Implement actual notification logic here
+		console.log(`Send notification to ${notifUser?.name}:`, title, body);
 	};
 
 	return (
@@ -311,15 +325,32 @@ export function UserTable() {
 										{user.lastLogin}
 									</td>
 									<td className="py-3 px-4 text-right">
-										<Button size="icon" variant="ghost">
-											<MoreVertical className="h-4 w-4" />
-										</Button>
+										<DropdownMenu>
+											<DropdownMenuTrigger asChild>
+												<Button size="icon" variant="ghost">
+													<MoreVertical className="h-4 w-4" />
+												</Button>
+											</DropdownMenuTrigger>
+											<DropdownMenuContent align="end">
+												<DropdownMenuItem onClick={() => handleSendNotification(user)}>
+													Send Notification
+												</DropdownMenuItem>
+												<DropdownMenuItem disabled>Edit</DropdownMenuItem>
+												<DropdownMenuItem disabled>Delete</DropdownMenuItem>
+											</DropdownMenuContent>
+										</DropdownMenu>
 									</td>
 								</tr>
 							))}
 						</tbody>
 					</table>
 				</div>
+				<SendNotificationModal
+					open={notifOpen}
+					onClose={() => setNotifOpen(false)}
+					user={notifUser}
+					onSend={handleSend}
+				/>
 			</CardContent>
 		</Card>
 	);
