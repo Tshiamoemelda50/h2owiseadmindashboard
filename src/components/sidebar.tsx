@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LayoutDashboard, FileText, Users, Bell, Calendar, DollarSign, Settings, LogOut, X } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import React from "react";
 
@@ -14,6 +14,13 @@ interface SidebarProps {
 }
 
 export function Sidebar({ className, collapsed = false, onClose, style, navHoverHandler }: SidebarProps) {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("authToken");
+    navigate("/login");
+  };
+
   const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: FileText, label: "Bills", href: "/bills" },
@@ -84,12 +91,10 @@ export function Sidebar({ className, collapsed = false, onClose, style, navHover
             variant="ghost" 
             size="sm" 
             className={cn("flex items-center gap-2 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground", collapsed && "justify-center p-0")}
-            asChild
+            onClick={handleLogout} // Updated to use handleLogout
           >
-            <NavLink to="/login">
-              <LogOut className="h-4 w-4" />
-              {!collapsed && <span>Log Out</span>}
-            </NavLink>
+            <LogOut className="h-4 w-4" />
+            {!collapsed && <span>Log Out</span>}
           </Button>
           {!collapsed && <ThemeToggle />}
         </div>

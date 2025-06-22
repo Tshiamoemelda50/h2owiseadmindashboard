@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,17 @@ export default function Login() {
   const [staffId, setStaffId] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    const token = localStorage.getItem("authToken");
+    if (token) {
+      navigate("/dashboard");
+    }
+  }, []); // Removed navigate dependency to ensure it only runs on mount
+
+  const handleLogout = () => {
+    localStorage.removeItem("authToken");
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

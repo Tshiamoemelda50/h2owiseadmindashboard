@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import Bills from "./pages/Bills";
 import Users from "./pages/Users";
 import NotFound from "./pages/NotFound";
+import PrivateRoute from "./components/PrivateRoute"; // Adjust the import path as necessary
 
 const queryClient = new QueryClient();
 
@@ -22,14 +23,16 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Navigate to="/login" />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/bills" element={<Bills />} />
-            <Route path="/users" element={<Users />} />
-            {/* Placeholder routes that will use Dashboard layout */}
-            <Route path="/notifications" element={<Dashboard />} />
-            <Route path="/schedules" element={<Dashboard />} />
-            <Route path="/payouts" element={<Dashboard />} />
-            <Route path="/settings" element={<Dashboard />} />
+            <Route element={<PrivateRoute />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/bills" element={<Bills />} />
+              <Route path="/users" element={<Users />} />
+              {/* Placeholder routes that will use Dashboard layout */}
+              <Route path="/notifications" element={<Dashboard />} />
+              <Route path="/schedules" element={<Dashboard />} />
+              <Route path="/payouts" element={<Dashboard />} />
+              <Route path="/settings" element={<Dashboard />} />
+            </Route>
             {/* Catch-all for 404 */}
             <Route path="*" element={<NotFound />} />
           </Routes>

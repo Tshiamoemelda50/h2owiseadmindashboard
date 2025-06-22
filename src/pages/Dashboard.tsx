@@ -14,8 +14,11 @@ import LeakAlertTrends from "@/components/dashboard/leak-alert-trends";
 import { FaultStatusBreakdown } from "@/components/dashboard/fault-status-breakdown";
 import { OverallPaymentStatus } from "@/components/dashboard/overall-payment-status";
 import { BillingCycleStatus } from "@/components/dashboard/billing-cycle-status";
+import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
+  const navigate = useNavigate();
+
   // Mock data for the usage chart
   const chartData = [
     { time: "00:00", value: 0.22 },
