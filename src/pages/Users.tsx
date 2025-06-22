@@ -1,6 +1,7 @@
 import Layout from "@/components/Layout";
 import { UserStats } from "@/components/users/user-stats";
-import { UserTable } from "@/components/users/user-table";
+import { CustomerTable } from "@/components/users/user-table";
+import { TechnicianTable } from "@/components/users/technician-table";
 import { UserGroups } from "@/components/users/user-groups";
 import { AddUserModal } from "@/components/users/add-user-modal";
 import React, { useState } from "react";
@@ -18,9 +19,13 @@ export default function Users() {
         <div className="lg:col-span-4 flex flex-col gap-6">
           <UserGroups />
         </div>
-        {/* User Table full width */}
+        {/* Customer Table */}
         <div className="lg:col-span-12 flex flex-col gap-6">
-          <UserTable />
+          <CustomerTable />
+        </div>
+        {/* Technician Table */}
+        <div className="lg:col-span-12 flex flex-col gap-6">
+          <TechnicianTable />
         </div>
       </div>
     </Layout>

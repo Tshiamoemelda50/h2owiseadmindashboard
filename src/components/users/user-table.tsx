@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
 	Card,
 	CardContent,
@@ -16,85 +16,10 @@ import {
 } from "lucide-react";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { SendNotificationModal } from "./send-notification-modal";
+import { API_ENDPOINTS } from "@/lib/utils";
 
-const users = [
-	{
-		id: 1,
-		name: "Unathi Mtolo",
-		email: "unathi@example.com",
-		gender: "Female",
-		area: "KaMagugu",
-		phone: "123-456-7890",
-		status: "Active",
-		lastLogin: "Today at 10:30 AM",
-		avatar: "U",
-	},
-	{
-		id: 2,
-		name: "John Smith",
-		email: "john@example.com",
-		gender: "Male",
-		area: "West Acres",
-		phone: "987-654-3210",
-		status: "Active",
-		lastLogin: "Yesterday at 3:45 PM",
-		avatar: "J",
-	},
-	{
-		id: 3,
-		name: "Sarah Johnson",
-		email: "sarah@example.com",
-		gender: "Female",
-		area: "Stonehenge",
-		phone: "456-789-1234",
-		status: "Active",
-		lastLogin: "Apr 20, 2023 at 9:15 AM",
-		avatar: "S",
-	},
-	{
-		id: 4,
-		name: "Michael Brown",
-		email: "michael@example.com",
-		gender: "Male",
-		area: "Whiteriver",
-		phone: "321-654-9870",
-		status: "Inactive",
-		lastLogin: "Mar 15, 2023 at 11:20 AM",
-		avatar: "M",
-	},
-	{
-		id: 5,
-		name: "Emily Wilson",
-		email: "emily@example.com",
-		gender: "Female",
-		area: "KaMagugu",
-		phone: "789-123-4567",
-		status: "Active",
-		lastLogin: "Today at 8:05 AM",
-		avatar: "E",
-	},
-];
-
-const genderOptions = ["All", "Male", "Female"];
-const areaOptions = [
-	"All",
-	...Array.from(new Set(users.map((u) => u.area))),
-];
-const statusOptions = ["All", "Active", "Inactive"];
-const sortOptions = [
-	{ label: "Name (A-Z)", value: "name-asc" },
-	{ label: "Name (Z-A)", value: "name-desc" },
-	{ label: "Last Login (Newest)", value: "login-desc" },
-	{ label: "Last Login (Oldest)", value: "login-asc" },
-];
-
-function compareLogin(a, b, asc = true) {
-	return asc
-		? a.lastLogin.localeCompare(b.lastLogin)
-		: b.lastLogin.localeCompare(a.lastLogin);
-}
-
-export function UserTable() {
+export function CustomerTable() {
+	const [users, setUsers] = useState([]);
 	const [selected, setSelected] = useState<number[]>([]);
 	const [gender, setGender] = useState("All");
 	const [area, setArea] = useState("All");
@@ -102,6 +27,46 @@ export function UserTable() {
 	const [sort, setSort] = useState("name-asc");
 	const [notifOpen, setNotifOpen] = useState(false);
 	const [notifUser, setNotifUser] = useState(null);
+	const [currentPage, setCurrentPage] = useState(1);
+	const itemsPerPage = 10;
+
+	useEffect(() => {
+		async function fetchUsers() {
+			try {
+				const response = await fetch(API_ENDPOINTS.CUSTOMERS);
+				const data = await response.json();
+				const enrichedData = data.map((user) => ({
+					...user,
+					status: "Active",
+					lastLogin: new Date().toLocaleString(),
+				}));
+				setUsers(enrichedData);
+			} catch (error) {
+				console.error("Failed to fetch users:", error);
+			}
+		}
+
+		fetchUsers();
+	}, []);
+
+	const genderOptions = ["All", "Male", "Female"];
+	const areaOptions = [
+		"All",
+		...Array.from(new Set(users.map((u) => u.area))),
+	];
+	const statusOptions = ["All", "Active", "Inactive"];
+	const sortOptions = [
+		{ label: "Name (A-Z)", value: "name-asc" },
+		{ label: "Name (Z-A)", value: "name-desc" },
+		{ label: "Last Login (Newest)", value: "login-desc" },
+		{ label: "Last Login (Oldest)", value: "login-asc" },
+	];
+
+	function compareLogin(a, b, asc = true) {
+		return asc
+			? a.lastLogin.localeCompare(b.lastLogin)
+			: b.lastLogin.localeCompare(a.lastLogin);
+	}
 
 	// Filtering
 	let filteredUsers = users.filter((u) =>
@@ -112,22 +77,28 @@ export function UserTable() {
 
 	// Sorting
 	filteredUsers = [...filteredUsers].sort((a, b) => {
-		if (sort === "name-asc") return a.name.localeCompare(b.name);
-		if (sort === "name-desc") return b.name.localeCompare(a.name);
-		if (sort === "login-asc") return compareLogin(a, b, true);
-		if (sort === "login-desc") return compareLogin(a, b, false);
+		if (sort === "name-asc") return a.full_name.localeCompare(b.full_name);
+		if (sort === "name-desc") return b.full_name.localeCompare(a.full_name);
+		if (sort === "login-asc") return new Date(a.lastLogin).getTime() - new Date(b.lastLogin).getTime();
+		if (sort === "login-desc") return new Date(b.lastLogin).getTime() - new Date(a.lastLogin).getTime();
 		return 0;
 	});
 
+	const totalPages = Math.ceil(filteredUsers.length / itemsPerPage);
+	const paginatedUsers = filteredUsers.slice(
+		(currentPage - 1) * itemsPerPage,
+		currentPage * itemsPerPage
+	);
+
 	const allSelected =
-		selected.length === filteredUsers.length &&
-		filteredUsers.length > 0;
+		selected.length === paginatedUsers.length &&
+		paginatedUsers.length > 0;
 	const isIndeterminate =
-		selected.length > 0 && selected.length < filteredUsers.length;
+		selected.length > 0 && selected.length < paginatedUsers.length;
 
 	const toggleSelectAll = () => {
 		if (allSelected) setSelected([]);
-		else setSelected(filteredUsers.map((u) => u.id));
+		else setSelected(paginatedUsers.map((u) => u.id));
 	};
 
 	const toggleSelect = (id: number) => {
@@ -142,8 +113,11 @@ export function UserTable() {
 	};
 
 	const handleSend = async (title, body) => {
-		// TODO: Implement actual notification logic here
-		console.log(`Send notification to ${notifUser?.name}:`, title, body);
+		console.log(`Send notification to ${notifUser?.full_name}:`, title, body);
+	};
+
+	const handlePageChange = (page) => {
+		setCurrentPage(page);
 	};
 
 	return (
@@ -260,7 +234,7 @@ export function UserTable() {
 							</tr>
 						</thead>
 						<tbody>
-							{filteredUsers.map((user, idx) => (
+							{paginatedUsers.map((user, idx) => (
 								<tr
 									key={user.id}
 									className={`border-b ${
@@ -272,16 +246,16 @@ export function UserTable() {
 											type="checkbox"
 											checked={selected.includes(user.id)}
 											onChange={() => toggleSelect(user.id)}
-											aria-label={`Select user ${user.name}`}
+											aria-label={`Select user ${user.full_name}`}
 										/>
 									</td>
 									<td className="py-3 px-4">
 										<div className="flex items-center gap-2">
 											<div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold">
-												{user.avatar}
+												{user.full_name.charAt(0)}
 											</div>
 											<span className="font-medium text-[#495057] dark:text-[#F8F9FA] flex items-center gap-2">
-												{user.name}
+												{user.full_name}
 											</span>
 										</div>
 									</td>
@@ -332,6 +306,26 @@ export function UserTable() {
 							))}
 						</tbody>
 					</table>
+				</div>
+				<div className="flex justify-between items-center mt-4">
+					<span className="text-sm text-muted-foreground">
+						Page {currentPage} of {totalPages}
+					</span>
+					<div className="flex gap-2">
+						{Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+							<button
+								key={page}
+								onClick={() => handlePageChange(page)}
+								className={`px-3 py-1 rounded-md text-sm ${
+									page === currentPage
+										? "bg-primary text-white"
+										: "bg-muted text-muted-foreground"
+								}`}
+							>
+								{page}
+							</button>
+						))}
+					</div>
 				</div>
 				<SendNotificationModal
 					open={notifOpen}
