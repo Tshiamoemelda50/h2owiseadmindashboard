@@ -5,20 +5,44 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { API_ENDPOINTS } from "@/lib/utils";
+import axios from "axios";
 
 export default function Login() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [staffId, setStaffId] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    
-    // Simulate login process
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMessage(""); // Clear previous error message
+
+    try {
+      const response = await axios.post(API_ENDPOINTS.ADMIN_LOGIN, {
+        username: staffId,
+        password: password,
+      });
+
+      const { role, token, username } = response.data;
+      console.log("Login successful", { role, token, username });
+
+      // Store token in localStorage for future use
+      localStorage.setItem("authToken", token);
+
+      // Navigate to dashboard
       navigate("/dashboard");
-    }, 1000);
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response) {
+        setErrorMessage(error.response.data.error || "Login failed: Unknown error");
+      } else {
+        setErrorMessage("Login failed: Unable to connect to the server.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -26,12 +50,12 @@ export default function Login() {
       <div className="absolute top-4 right-4">
         <ThemeToggle />
       </div>
-      
+
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
           <Logo className="h-12 w-auto" />
         </div>
-        
+
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl font-bold text-center">Welcome Back</CardTitle>
@@ -39,7 +63,11 @@ export default function Login() {
               Sign in to your H2OWISE account
             </CardDescription>
           </CardHeader>
-          
+
+          {errorMessage && (
+            <div className="text-red-500 text-center mb-4">{errorMessage}</div>
+          )}
+
           <form onSubmit={handleLogin}>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -54,33 +82,37 @@ export default function Login() {
                   autoComplete="username"
                   autoCorrect="off"
                   disabled={loading}
+                  value={staffId}
+                  onChange={(e) => setStaffId(e.target.value)}
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label htmlFor="password" className="text-sm font-medium">
                     Password
                   </label>
-                  <Button 
-                    variant="link" 
+                  <Button
+                    variant="link"
                     className="text-xs px-0 py-0 h-auto"
                     type="button"
                   >
                     Forgot password?
                   </Button>
                 </div>
-                
+
                 <Input
                   id="password"
                   placeholder="••••••••"
                   type="password"
                   autoComplete="current-password"
                   disabled={loading}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
             </CardContent>
-            
+
             <CardFooter>
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? "Signing in..." : "Sign in"}
