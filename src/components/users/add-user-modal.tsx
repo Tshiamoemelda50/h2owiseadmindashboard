@@ -43,16 +43,16 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-md w-full max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
         <DialogHeader>
-          <DialogTitle>Add User</DialogTitle>
-          <DialogDescription>Select user type and fill in details.</DialogDescription>
+          <DialogTitle className="text-2xl font-semibold text-gray-800 dark:text-gray-100">Add New User</DialogTitle>
+          <DialogDescription className="text-sm text-gray-500 dark:text-gray-400">Fill in the details below to add a new user.</DialogDescription>
         </DialogHeader>
-        <div className="mb-4">
-          <label className="block mb-1 font-medium">User Type</label>
+        <div className="mb-6">
+          <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">User Type</label>
           <Select value={userType} onValueChange={setUserType}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select type..." />
+            <SelectTrigger className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500">
+              <SelectValue placeholder="Select user type..." />
             </SelectTrigger>
             <SelectContent>
               {userTypes.map(type => (
@@ -62,15 +62,15 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
           </Select>
         </div>
         {userType === "Customer" && (
-          <form className="space-y-3">
+          <form className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block mb-1 font-medium">Full Name</label>
-              <Input name="fullName" value={form.fullName} onChange={handleChange} placeholder="Enter full name" />
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Full Name</label>
+              <Input name="fullName" value={form.fullName} onChange={handleChange} placeholder="Enter full name" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
             </div>
             <div>
-              <label className="block mb-1 font-medium">Gender</label>
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Gender</label>
               <Select value={form.gender} onValueChange={val => setForm(f => ({ ...f, gender: val }))}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500">
                   <SelectValue placeholder="Select gender..." />
                 </SelectTrigger>
                 <SelectContent>
@@ -81,32 +81,34 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
               </Select>
             </div>
             <div>
-              <label className="block mb-1 font-medium">Email</label>
-              <Input name="email" value={form.email} onChange={handleChange} placeholder="Enter email" type="email" />
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+              <Input name="email" value={form.email} onChange={handleChange} placeholder="Enter email" type="email" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
             </div>
             <div>
-              <label className="block mb-1 font-medium">Address</label>
-              <Input name="address" value={form.address} onChange={handleChange} placeholder="Enter address" />
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Address</label>
+              <Input name="address" value={form.address} onChange={handleChange} placeholder="Enter address" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
             </div>
             <div>
-              <label className="block mb-1 font-medium">Area</label>
-              <Input name="area" value={form.area} onChange={handleChange} placeholder="Enter area" />
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Area</label>
+              <Input name="area" value={form.area} onChange={handleChange} placeholder="Enter area" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
             </div>
             <div>
-              <label className="block mb-1 font-medium">Postal Code</label>
-              <Input name="postalCode" value={form.postalCode} onChange={handleChange} placeholder="Enter postal code" />
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Postal Code</label>
+              <Input name="postalCode" value={form.postalCode} onChange={handleChange} placeholder="Enter postal code" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
             </div>
             <div>
-              <label className="block mb-1 font-medium">Phone Number</label>
-              <Input name="phone" value={form.phone} onChange={handleChange} placeholder="Enter phone number" />
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Phone Number</label>
+              <Input name="phone" value={form.phone} onChange={handleChange} placeholder="Enter phone number" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
             </div>
-            <div className="flex items-center gap-2 pt-2">
+            <div className="col-span-2 flex items-center gap-3 pt-4">
               <Checkbox id="send-login-email" checked={sendLoginEmail} onCheckedChange={checked => setSendLoginEmail(!!checked)} />
-              <label htmlFor="send-login-email" className="text-sm cursor-pointer select-none">Send login instructions to this user's email</label>
+              <label htmlFor="send-login-email" className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer select-none">Send login instructions to this user's email</label>
             </div>
-            <Button type="button" className="w-full mt-2" onClick={handleAdd}>
-              Add
-            </Button>
+            <div className="col-span-2">
+              <Button type="button" className="w-full mt-4 bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600" onClick={handleAdd}>
+                Add User
+              </Button>
+            </div>
           </form>
         )}
       </DialogContent>
