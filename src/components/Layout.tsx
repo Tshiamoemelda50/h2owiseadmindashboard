@@ -40,7 +40,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="flex h-screen text-[#495057] dark:text-[#F8F9FA] bg-gradient-to-br from-[#CAF0F8] to-[#F8F9FA] dark:from-[#212529] dark:to-[#0077B6] transition-colors duration-300">
+    <div className="flex h-screen text-[#1E293B] dark:text-[#F8F9FA] bg-[#F8FAFC] dark:bg-[#2F4858] transition-colors duration-300">
       {/* Sidebar: collapsible on desktop, drawer on mobile */}
       <div className="relative" onMouseLeave={handleSidebarMouseLeave}>
         <Sidebar
@@ -77,25 +77,25 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
-        <header className="flex items-center justify-between border-b border-[#00B4D8]/20 dark:border-[#00B4D8]/40 px-6 py-3 bg-white/60 dark:bg-[#212529]/60 backdrop-blur-md shadow-md rounded-b-2xl mb-2 transition-all duration-300 min-h-[64px]">
+        <header className="flex items-center justify-between border-b border-[#00B4D8]/20 dark:border-[#00B4D8]/40 px-6 py-3 bg-white dark:bg-[#212529]/60 backdrop-blur-md shadow-md rounded-b-2xl mb-2 transition-all duration-300 min-h-[64px]">
           <div className="flex items-center gap-3">
             <img
               src="/profile-pic.webp"
               alt="User Avatar"
-              className="w-10 h-10 rounded-full shadow-lg border-2 border-[#00B4D8] bg-white/80 dark:bg-[#212529]/80"
+              className="w-10 h-10 rounded-full shadow-lg border-2 border-[#00B4D8] bg-white"
             />
             <div>
-              <h1 className="text-lg font-extrabold text-[#0077B6] dark:text-[#CAF0F8]">Hi, Tshifhiwa 👋</h1>
-              <p className="text-xs text-[#00B4D8] dark:text-[#90e0ef] font-medium">Welcome to your H2OWise dashboard</p>
+              <h1 className="text-2xl font-bold text-[#0A2941] dark:text-[#CAF0F8]">Hi, Tshifhiwa 👋</h1>
+              <p className="text-sm text-[#5A6D87] dark:text-[#90e0ef]">Welcome to your H2OWise dashboard</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="relative">
-              <Search className="absolute left-2.5 top-2 h-4 w-4 text-[#00B4D8] dark:text-[#90e0ef]" />
+              <Search className="absolute left-2.5 top-2 h-4 w-4 text-gray-400" />
               <Input
                 type="search"
                 placeholder="Search..."
-                className="w-56 pl-8 rounded-full bg-white/70 dark:bg-[#212529]/70 border border-[#00B4D8]/30 dark:border-[#00B4D8]/40 focus:border-[#00B4D8] text-[#212529] dark:text-[#F8F9FA] shadow-sm transition-colors duration-300"
+                className="w-56 pl-8 rounded-full bg-white dark:bg-[#212529] border border-[#00B4D8]/30 dark:border-[#00B4D8]/40 focus:border-[#00B4D8] text-[#212529] dark:text-[#F8F9FA] shadow-sm transition-colors duration-300"
               />
             </div>
             <ThemeToggle />
