@@ -43,18 +43,17 @@ export default function Login() {
           <form onSubmit={handleLogin}>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  Email
+                <label htmlFor="staffId" className="text-sm font-medium">
+                  Staff ID
                 </label>
                 <Input
-                  id="email"
-                  placeholder="your.email@example.com"
-                  type="email"
+                  id="staffId"
+                  placeholder="Enter your Staff ID"
+                  type="text"
                   autoCapitalize="none"
-                  autoComplete="email"
+                  autoComplete="username"
                   autoCorrect="off"
                   disabled={loading}
-                  defaultValue="admin@h2owise.com"
                 />
               </div>
               
@@ -78,7 +77,6 @@ export default function Login() {
                   type="password"
                   autoComplete="current-password"
                   disabled={loading}
-                  defaultValue="password"
                 />
               </div>
             </CardContent>
