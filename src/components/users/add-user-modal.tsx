@@ -30,6 +30,7 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
     area: "",
     postalCode: "",
     phone: "",
+    nationalId: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -99,6 +100,10 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
             <div>
               <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Phone Number</label>
               <Input name="phone" value={form.phone} onChange={handleChange} placeholder="Enter phone number" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
+            </div>
+            <div>
+              <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">National ID</label>
+              <Input name="nationalId" value={form.nationalId} onChange={handleChange} placeholder="Enter national ID" className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100" />
             </div>
             <div className="col-span-2 flex items-center gap-3 pt-4">
               <Checkbox id="send-login-email" checked={sendLoginEmail} onCheckedChange={checked => setSendLoginEmail(!!checked)} />
