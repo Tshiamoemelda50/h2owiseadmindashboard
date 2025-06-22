@@ -24,7 +24,7 @@ const users = [
 		email: "unathi@example.com",
 		gender: "Female",
 		area: "KaMagugu",
-		role: "Admin",
+		phone: "123-456-7890",
 		status: "Active",
 		lastLogin: "Today at 10:30 AM",
 		avatar: "U",
@@ -35,7 +35,7 @@ const users = [
 		email: "john@example.com",
 		gender: "Male",
 		area: "West Acres",
-		role: "User",
+		phone: "987-654-3210",
 		status: "Active",
 		lastLogin: "Yesterday at 3:45 PM",
 		avatar: "J",
@@ -46,7 +46,7 @@ const users = [
 		email: "sarah@example.com",
 		gender: "Female",
 		area: "Stonehenge",
-		role: "Manager",
+		phone: "456-789-1234",
 		status: "Active",
 		lastLogin: "Apr 20, 2023 at 9:15 AM",
 		avatar: "S",
@@ -57,7 +57,7 @@ const users = [
 		email: "michael@example.com",
 		gender: "Male",
 		area: "Whiteriver",
-		role: "User",
+		phone: "321-654-9870",
 		status: "Inactive",
 		lastLogin: "Mar 15, 2023 at 11:20 AM",
 		avatar: "M",
@@ -68,7 +68,7 @@ const users = [
 		email: "emily@example.com",
 		gender: "Female",
 		area: "KaMagugu",
-		role: "User",
+		phone: "789-123-4567",
 		status: "Active",
 		lastLogin: "Today at 8:05 AM",
 		avatar: "E",
@@ -253,7 +253,7 @@ export function UserTable() {
 								<th className="text-left py-3 px-4">Gender</th>
 								<th className="text-left py-3 px-4">Area</th>
 								<th className="text-left py-3 px-4">Email</th>
-								<th className="text-left py-3 px-4">Role</th>
+								<th className="text-left py-3 px-4">Phone Number</th>
 								<th className="text-left py-3 px-4">Status</th>
 								<th className="text-left py-3 px-4">Last Login</th>
 								<th className="text-right py-3 px-4">Actions</th>
@@ -288,19 +288,7 @@ export function UserTable() {
 									<td className="py-3 px-4">{user.gender}</td>
 									<td className="py-3 px-4">{user.area}</td>
 									<td className="py-3 px-4">{user.email}</td>
-									<td className="py-3 px-4">
-										<span
-											className={`px-2 py-1 rounded-full text-xs font-semibold ${
-												user.role === "Admin"
-													? "bg-primary/20 text-primary"
-													: user.role === "Manager"
-													? "bg-warning/20 text-warning"
-													: "bg-secondary text-secondary-foreground"
-											}`}
-										>
-											{user.role}
-										</span>
-									</td>
+									<td className="py-3 px-4">{user.phone}</td>
 									<td className="py-3 px-4">
 										<span
 											className={`inline-flex items-center gap-1 ${
