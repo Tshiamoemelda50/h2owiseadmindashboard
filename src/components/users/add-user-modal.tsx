@@ -10,6 +10,8 @@ import {
   SelectValue
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
+import { API_ENDPOINTS } from "@/lib/utils";
+import axios from "axios";
 
 interface AddUserModalProps {
   open: boolean;
@@ -37,9 +39,40 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleAdd = () => {
-    // TODO: Add user logic
-    onClose();
+  const handleAdd = async () => {
+    try {
+      const token = localStorage.getItem("authToken"); // Retrieve token from localStorage
+      console.log("Retrieved token:", token); // Debugging log
+      if (!token) {
+        alert("Authorization token is missing. Please log in again."); // User-friendly error message
+        throw new Error("Authorization token is missing");
+      }
+
+      const response = await axios.post(
+        API_ENDPOINTS.ADD_CUSTOMER,
+        { 
+          full_name: form.fullName,
+          email: form.email,
+          phone: form.phone,
+          address: form.address,
+          national_id: form.nationalId,
+          area: form.area,
+          postal_code: form.postalCode,
+          gender: form.gender,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log("Customer added successfully:", response.data);
+      onClose();
+    } catch (error) {
+      console.error("Error adding customer:", error);
+      alert("Failed to add customer. Please try again.");
+    }
   };
 
   return (
