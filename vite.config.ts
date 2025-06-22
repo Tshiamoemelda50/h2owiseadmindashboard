@@ -10,6 +10,7 @@ export default defineConfig(() => {
     server: {
       host: "::",
       port: 8080,
+      historyApiFallback: true, // Added to handle client-side routing
     },
     plugins: [
       react(),
