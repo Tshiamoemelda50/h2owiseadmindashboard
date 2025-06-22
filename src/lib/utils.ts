@@ -10,5 +10,5 @@ export const API_BASE_URL = "http://localhost:8080";
 export const API_ENDPOINTS = {
   AUTH: `${API_BASE_URL}/auth`,
   NOTIFICATION: `${API_BASE_URL}/notification`,
-  ADMIN_LOGIN: "http://localhost:8081/auth/api/admin-login",
+  ADMIN_LOGIN: "http://localhost:8080/auth/api/admin-login",
 };
