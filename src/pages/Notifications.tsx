@@ -6,12 +6,16 @@ import { useTheme } from "@/components/theme-provider";
 import Layout from "@/components/Layout";
 import { API_ENDPOINTS, API_BASE_URL } from "@/lib/utils";
 import { format } from "date-fns";
+import ReportDetailsModal from "@/components/notifications/ReportDetailsModal";
+import LeafletMap from "@/components/notifications/LeafletMap";
 
 const Notifications = () => {
   const { theme } = useTheme();
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedReport, setSelectedReport] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const fetchReports = async () => {
@@ -29,6 +33,16 @@ const Notifications = () => {
 
     fetchReports();
   }, []);
+
+  const handleViewReport = (report) => {
+    setSelectedReport(report);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setSelectedReport(null);
+    setIsModalOpen(false);
+  };
 
   return (
     <Layout>
@@ -73,28 +87,25 @@ const Notifications = () => {
             ) : reports.length > 0 ? (
               <ul className="px-6 pb-6 space-y-4">
                 {reports.map((report) => (
-                  <li key={report.id} className="border-b pb-4">
-                    <p className="text-sm font-medium">{report.description}</p>
-                    <p className="text-xs text-muted-foreground">
-                      Date: {format(new Date(report.created_at), "MMMM dd, yyyy HH:mm")}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      Type: {report.report_type}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      Status: {report.status}
-                    </p>
-                    {report.image && (
-                      <img
-                        src={
-                          report.image.startsWith("http")
-                            ? report.image
-                            : `${API_BASE_URL}${report.image}`
-                        }
-                        alt="Report"
-                        className="mt-2 w-full h-auto rounded-md shadow-sm"
-                      />
-                    )}
+                  <li
+                    key={report.id}
+                    className="border-b pb-4 flex justify-between items-center"
+                  >
+                    <div>
+                      <p className="text-sm font-medium">{report.description}</p>
+                      <p className="text-xs text-muted-foreground">
+                        Type: {report.report_type}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Status: {report.status}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => handleViewReport(report)}
+                      className="text-sm text-blue-500 hover:underline"
+                    >
+                      View
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -106,6 +117,9 @@ const Notifications = () => {
           </Card>
         </div>
       </div>
+      {isModalOpen && selectedReport && (
+        <ReportDetailsModal report={selectedReport} onClose={closeModal} />
+      )}
     </Layout>
   );
 };
