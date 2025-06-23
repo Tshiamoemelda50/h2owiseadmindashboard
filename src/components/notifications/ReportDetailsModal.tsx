@@ -1,16 +1,28 @@
 import React from "react";
 import LeafletMap from "./LeafletMap";
-
+import { useTheme } from "@/components/theme-provider";
 
 const ReportDetailsModal = ({ report, onClose }) => {
+  const { theme } = useTheme();
+
   if (!report) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-      <div className="bg-white p-6 rounded-md shadow-md w-11/12 md:w-2/3 lg:w-1/2 relative">
+    <div
+      className={`fixed inset-0 flex items-center justify-center bg-opacity-50 ${
+        theme === "dark" ? "bg-black" : "bg-gray-800"
+      }`}
+    >
+      <div
+        className={`p-6 rounded-md shadow-md w-11/12 md:w-2/3 lg:w-1/2 relative ${
+          theme === "dark" ? "bg-gray-900 text-white" : "bg-white text-black"
+        }`}
+      >
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 text-sm text-red-500 hover:underline"
+          className={`absolute top-2 right-2 text-sm px-3 py-1 hover:underline ${
+            theme === "dark" ? "text-red-400" : "text-red-500"
+          }`}
         >
           Close
         </button>
