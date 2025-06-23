@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Card } from "@/components/ui/card";
-import { Table } from "@/components/ui/table";
 import { useTheme } from "@/components/theme-provider";
 import Layout from "@/components/Layout";
-import { API_ENDPOINTS, API_BASE_URL } from "@/lib/utils";
-import { format } from "date-fns";
+import { API_ENDPOINTS } from "@/lib/utils";
 import ReportDetailsModal from "@/components/notifications/ReportDetailsModal";
-import LeafletMap from "@/components/notifications/LeafletMap";
+import RecentNotificationsCard from "@/components/notifications/RecentNotificationsCard";
+import ReportsCard from "@/components/notifications/ReportsCard";
 
 const Notifications = () => {
   const { theme } = useTheme();
@@ -49,72 +47,16 @@ const Notifications = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8">
         {/* Notifications Table */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <Card className="shadow-md border border-border">
-            <h2 className="text-xl font-bold px-6 pt-6">Recent Notifications</h2>
-            <Table className="px-6 pb-6">
-              <thead>
-                <tr className="text-left text-sm font-medium text-muted-foreground">
-                  <th className="py-2">Title</th>
-                  <th className="py-2">Date</th>
-                  <th className="py-2">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-t">
-                  <td className="py-2">System Update</td>
-                  <td className="py-2">June 20, 2025</td>
-                  <td className="py-2 text-success">Completed</td>
-                </tr>
-                <tr className="border-t">
-                  <td className="py-2">Maintenance Alert</td>
-                  <td className="py-2">June 18, 2025</td>
-                  <td className="py-2 text-warning">Pending</td>
-                </tr>
-              </tbody>
-            </Table>
-          </Card>
+          <RecentNotificationsCard />
         </div>
         {/* Reports Section */}
         <div className="lg:col-span-4 flex flex-col gap-6">
-          <Card className="shadow-md border border-border">
-            <h2 className="text-xl font-bold px-6 pt-6">Reports</h2>
-            {loading ? (
-              <p className="text-sm px-6 pb-6 text-muted-foreground">
-                Loading reports...
-              </p>
-            ) : error ? (
-              <p className="text-sm px-6 pb-6 text-red-500">{error}</p>
-            ) : reports.length > 0 ? (
-              <ul className="px-6 pb-6 space-y-4">
-                {reports.map((report) => (
-                  <li
-                    key={report.id}
-                    className="border-b pb-4 flex justify-between items-center"
-                  >
-                    <div>
-                      <p className="text-sm font-medium">{report.description}</p>
-                      <p className="text-xs text-muted-foreground">
-                        Type: {report.report_type}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        Status: {report.status}
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => handleViewReport(report)}
-                      className="text-sm text-blue-500 hover:underline"
-                    >
-                      View
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm px-6 pb-6 text-muted-foreground">
-                No reports available at the moment.
-              </p>
-            )}
-          </Card>
+          <ReportsCard
+            reports={reports}
+            loading={loading}
+            error={error}
+            onViewReport={handleViewReport}
+          />
         </div>
       </div>
       {isModalOpen && selectedReport && (
