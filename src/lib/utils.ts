@@ -13,4 +13,6 @@ export const API_ENDPOINTS = {
   ADMIN_LOGIN: "http://localhost:8080/auth/api/admin-login",
   CUSTOMERS: `${API_BASE_URL}/admin-service/api/customers`,
   ADD_CUSTOMER: `${API_BASE_URL}/auth/api/create-customer`,
+
+  GET_ALL_REPORTS: `${API_BASE_URL}/report/api/reports`,
 };

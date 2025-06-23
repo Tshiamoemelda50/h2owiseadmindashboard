@@ -1,19 +1,42 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { Card } from "@/components/ui/card";
 import { Table } from "@/components/ui/table";
 import { useTheme } from "@/components/theme-provider";
 import Layout from "@/components/Layout";
+import { API_ENDPOINTS, API_BASE_URL } from "@/lib/utils";
+import { format } from "date-fns";
 
 const Notifications = () => {
   const { theme } = useTheme();
+  const [reports, setReports] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchReports = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(API_ENDPOINTS.GET_ALL_REPORTS);
+        setReports(response.data.reports || []);
+      } catch (error) {
+        console.error("Error fetching reports:", error);
+        setError("Failed to fetch reports. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchReports();
+  }, []);
 
   return (
     <Layout>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8">
         {/* Notifications Table */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <Card className="shadow-lg">
-            <h2 className="text-xl font-semibold mb-4 px-6 pt-6">Recent Notifications</h2>
+          <Card className="shadow-md border border-border">
+            <h2 className="text-xl font-bold px-6 pt-6">Recent Notifications</h2>
             <Table className="px-6 pb-6">
               <thead>
                 <tr className="text-left text-sm font-medium text-muted-foreground">
@@ -39,9 +62,47 @@ const Notifications = () => {
         </div>
         {/* Reports Section */}
         <div className="lg:col-span-4 flex flex-col gap-6">
-          <Card className="shadow-lg">
-            <h2 className="text-xl font-semibold mb-4 px-6 pt-6">Reports</h2>
-            <p className="text-sm px-6 pb-6 text-muted-foreground">No reports available at the moment.</p>
+          <Card className="shadow-md border border-border">
+            <h2 className="text-xl font-bold px-6 pt-6">Reports</h2>
+            {loading ? (
+              <p className="text-sm px-6 pb-6 text-muted-foreground">
+                Loading reports...
+              </p>
+            ) : error ? (
+              <p className="text-sm px-6 pb-6 text-red-500">{error}</p>
+            ) : reports.length > 0 ? (
+              <ul className="px-6 pb-6 space-y-4">
+                {reports.map((report) => (
+                  <li key={report.id} className="border-b pb-4">
+                    <p className="text-sm font-medium">{report.description}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Date: {format(new Date(report.created_at), "MMMM dd, yyyy HH:mm")}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Type: {report.report_type}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Status: {report.status}
+                    </p>
+                    {report.image && (
+                      <img
+                        src={
+                          report.image.startsWith("http")
+                            ? report.image
+                            : `${API_BASE_URL}${report.image}`
+                        }
+                        alt="Report"
+                        className="mt-2 w-full h-auto rounded-md shadow-sm"
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm px-6 pb-6 text-muted-foreground">
+                No reports available at the moment.
+              </p>
+            )}
           </Card>
         </div>
       </div>
