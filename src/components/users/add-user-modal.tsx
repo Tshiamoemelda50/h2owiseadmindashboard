@@ -24,6 +24,7 @@ const genders = ["Male", "Female", "Other"];
 export function AddUserModal({ open, onClose }: AddUserModalProps) {
   const [userType, setUserType] = useState<string>("");
   const [sendLoginEmail, setSendLoginEmail] = useState(true);
+  const [loading, setLoading] = useState(false); // State for loading
   const [form, setForm] = useState({
     fullName: "",
     gender: "",
@@ -40,6 +41,7 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
   };
 
   const handleAdd = async () => {
+    setLoading(true); // Set loading to true
     try {
       const token = localStorage.getItem("authToken"); // Retrieve token from localStorage
       console.log("Retrieved token:", token); // Debugging log
@@ -50,7 +52,7 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
 
       const response = await axios.post(
         API_ENDPOINTS.ADD_CUSTOMER,
-        { 
+        {
           full_name: form.fullName,
           email: form.email,
           phone: form.phone,
@@ -69,9 +71,22 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
 
       console.log("Customer added successfully:", response.data);
       onClose();
+      window.dispatchEvent(new Event("userAdded")); // Dispatch event to notify user table
+      setForm({
+        fullName: "",
+        gender: "",
+        email: "",
+        address: "",
+        area: "",
+        postalCode: "",
+        phone: "",
+        nationalId: "",
+      }); // Clear the form after successful addition
     } catch (error) {
       console.error("Error adding customer:", error);
       alert("Failed to add customer. Please try again.");
+    } finally {
+      setLoading(false); // Set loading to false
     }
   };
 
@@ -143,8 +158,8 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
               <label htmlFor="send-login-email" className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer select-none">Send login instructions to this user's email</label>
             </div>
             <div className="col-span-2">
-              <Button type="button" className="w-full mt-4 bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600" onClick={handleAdd}>
-                Add User
+              <Button type="button" className="w-full mt-4 bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600" onClick={handleAdd} disabled={loading}>
+                {loading ? "Adding User..." : "Add User"}
               </Button>
             </div>
           </form>

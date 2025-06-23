@@ -30,23 +30,35 @@ export function CustomerTable() {
 	const [currentPage, setCurrentPage] = useState(1);
 	const itemsPerPage = 10;
 
-	useEffect(() => {
-		async function fetchUsers() {
-			try {
-				const response = await fetch(API_ENDPOINTS.CUSTOMERS);
-				const data = await response.json();
-				const enrichedData = data.map((user) => ({
-					...user,
-					status: "Active",
-					lastLogin: new Date().toLocaleString(),
-				}));
-				setUsers(enrichedData);
-			} catch (error) {
-				console.error("Failed to fetch users:", error);
-			}
+	async function fetchUsers() {
+		try {
+			const response = await fetch(API_ENDPOINTS.CUSTOMERS);
+			const data = await response.json();
+			const enrichedData = data.map((user) => ({
+				...user,
+				status: "Active",
+				lastLogin: new Date().toLocaleString(),
+			}));
+			setUsers(enrichedData);
+		} catch (error) {
+			console.error("Failed to fetch users:", error);
 		}
+	}
 
+	useEffect(() => {
 		fetchUsers();
+	}, []);
+
+	useEffect(() => {
+		const handleUserAdded = () => {
+			fetchUsers(); // Refresh user list when a new user is added
+		};
+
+		window.addEventListener("userAdded", handleUserAdded);
+
+		return () => {
+			window.removeEventListener("userAdded", handleUserAdded);
+		};
 	}, []);
 
 	const genderOptions = ["All", "Male", "Female"];
