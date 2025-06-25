@@ -141,6 +141,20 @@ export function CustomerTable() {
 				}),
 			});
 			if (!response.ok) throw new Error("Failed to send notification");
+			// Send push notification in the background
+			fetch(API_ENDPOINTS.PUSH_NOTIFICATION, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					title,
+					body,
+					customer_id: notifUser.id,
+				}),
+			}).catch((err) => {
+				console.error("Failed to send push notification:", err);
+			});
 			toast({ title: "Notification sent successfully", description: `Notification sent to ${notifUser.full_name}` });
 		} catch (error) {
 			console.error(error);
