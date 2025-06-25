@@ -26,8 +26,6 @@ export function Sidebar({ className, collapsed = false, onClose, style, navHover
     { icon: FileText, label: "Bills", href: "/bills" },
     { icon: Users, label: "Users", href: "/users" },
     { icon: Bell, label: "Notifications", href: "/notifications" },
-    { icon: Calendar, label: "Schedules", href: "/schedules" },
-    { icon: DollarSign, label: "Payouts", href: "/payouts" },
     { icon: Settings, label: "Settings", href: "/settings" },
   ];
 
