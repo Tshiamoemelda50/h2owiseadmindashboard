@@ -17,8 +17,10 @@ import {
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { SendNotificationModal } from "./send-notification-modal";
 import { API_ENDPOINTS } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 export function CustomerTable() {
+	const { toast } = useToast();
 	const [users, setUsers] = useState([]);
 	const [selected, setSelected] = useState<number[]>([]);
 	const [gender, setGender] = useState("All");
@@ -125,7 +127,25 @@ export function CustomerTable() {
 	};
 
 	const handleSend = async (title, body) => {
-		console.log(`Send notification to ${notifUser?.full_name}:`, title, body);
+		if (!notifUser) return;
+		try {
+			const response = await fetch(API_ENDPOINTS.ADD_NOTIFICATION_FOR_CUSTOMER, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					customer_id: notifUser.id,
+					title,
+					body,
+				}),
+			});
+			if (!response.ok) throw new Error("Failed to send notification");
+			toast({ title: "Notification sent successfully", description: `Notification sent to ${notifUser.full_name}` });
+		} catch (error) {
+			console.error(error);
+			toast({ title: "Failed to send notification", description: error.message, });
+		}
 	};
 
 	const handlePageChange = (page) => {
