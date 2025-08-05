@@ -44,13 +44,12 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
     setLoading(true); // Set loading to true
     try {
       const token = localStorage.getItem("authToken"); // Retrieve token from localStorage
-      console.log("Retrieved token:", token); // Debugging log
       if (!token) {
         alert("Authorization token is missing. Please log in again."); // User-friendly error message
         throw new Error("Authorization token is missing");
       }
 
-      const response = await axios.post(
+      await axios.post(
         API_ENDPOINTS.ADD_CUSTOMER,
         {
           full_name: form.fullName,
@@ -69,7 +68,6 @@ export function AddUserModal({ open, onClose }: AddUserModalProps) {
         }
       );
 
-      console.log("Customer added successfully:", response.data);
       onClose();
       window.dispatchEvent(new Event("userAdded")); // Dispatch event to notify user table
       setForm({

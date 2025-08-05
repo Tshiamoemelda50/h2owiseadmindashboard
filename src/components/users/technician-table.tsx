@@ -110,7 +110,6 @@ export function TechnicianTable() {
 
   const handleSend = async (title, body) => {
     // TODO: Implement actual notification logic here
-    console.log(`Send notification to ${notifUser?.name}:`, title, body);
   };
 
   return (

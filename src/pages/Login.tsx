@@ -38,7 +38,6 @@ export default function Login() {
       });
 
       const { role, token, username } = response.data;
-      console.log("Login successful", { role, token, username });
 
       // Store token in localStorage for future use
       localStorage.setItem("authToken", token);
