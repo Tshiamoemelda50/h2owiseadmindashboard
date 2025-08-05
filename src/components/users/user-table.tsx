@@ -162,6 +162,26 @@ export function CustomerTable() {
 		}
 	};
 
+	const handleSendLoginDetails = async (user) => {
+		try {
+			const token = localStorage.getItem("authToken");
+			if (!token) throw new Error("No authorization token found");
+			const response = await fetch(API_ENDPOINTS.GENERATE_USER, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": `Bearer ${token}`,
+				},
+				body: JSON.stringify({ customer_id: user.id }),
+			});
+			if (!response.ok) throw new Error("Failed to send login details");
+			toast({ title: "Login details sent", description: `Login details sent to ${user.full_name}` });
+		} catch (error) {
+			console.error(error);
+			toast({ title: "Failed to send login details", description: error.message });
+		}
+	};
+
 	const handlePageChange = (page) => {
 		setCurrentPage(page);
 	};
@@ -342,6 +362,9 @@ export function CustomerTable() {
 											<DropdownMenuContent align="end">
 												<DropdownMenuItem onClick={() => handleSendNotification(user)}>
 													Send Notification
+												</DropdownMenuItem>
+												<DropdownMenuItem onClick={() => handleSendLoginDetails(user)}>
+													Send Login Details
 												</DropdownMenuItem>
 												<DropdownMenuItem disabled>Edit</DropdownMenuItem>
 												<DropdownMenuItem disabled>Delete</DropdownMenuItem>
