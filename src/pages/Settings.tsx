@@ -45,7 +45,7 @@ const Settings: React.FC = () => {
           {/* Edit Profile */}
           <SettingSection
             title="Edit Profile"
-            description="Update your name, email, and phone."
+            description="Update email, and phone."
             isEditing={!!editStates["Edit Profile"]}
             onToggle={() => toggleEdit("Edit Profile")}
             fields={
@@ -77,7 +77,7 @@ const Settings: React.FC = () => {
           {/* Change Password */}
           <SettingSection
             title="Change Password"
-            description="Secure your account by updating your password."
+            description="Updating your password."
             isEditing={!!editStates["Change Password"]}
             onToggle={() => toggleEdit("Change Password")}
             fields={
@@ -113,7 +113,7 @@ const Settings: React.FC = () => {
 
           <SettingSection
             title="Water Tariff Rates"
-            description="Manage cost per unit for different zones."
+            description="Cost per unit for different zones."
             isEditing={!!editStates["Tariff"]}
             onToggle={() => toggleEdit("Tariff")}
             fields={
@@ -172,7 +172,7 @@ const Settings: React.FC = () => {
 
           <SettingSection
             title="Email Alerts"
-            description="Receive billing and usage emails."
+            description="Billing and usage emails."
             isEditing={!!editStates["Email"]}
             onToggle={() => toggleEdit("Email")}
             fields={
@@ -191,7 +191,7 @@ const Settings: React.FC = () => {
 
           <SettingSection
             title="SMS Notifications"
-            description="Get important updates via SMS."
+            description="Important updates via SMS."
             isEditing={!!editStates["SMS"]}
             onToggle={() => toggleEdit("SMS")}
             fields={
@@ -215,7 +215,7 @@ const Settings: React.FC = () => {
 
           <SettingSection
             title="Payment Gateway"
-            description="Configure PayFast, SnapScan, etc."
+            description="Payfast,card."
             isEditing={!!editStates["Gateway"]}
             onToggle={() => toggleEdit("Gateway")}
             fields={
@@ -226,7 +226,6 @@ const Settings: React.FC = () => {
                   onChange={(e) => setPaymentGateway(e.target.value)}
                 >
                   <option value="PayFast">PayFast</option>
-                  <option value="SnapScan">SnapScan</option>
                   <option value="Card">Card</option>
                 </select>
               )

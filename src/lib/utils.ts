@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = "https://backend.h2owise.co.za";
 
 export const API_ENDPOINTS = {
   AUTH: `${API_BASE_URL}/auth`,

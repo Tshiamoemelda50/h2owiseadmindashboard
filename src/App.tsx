@@ -11,6 +11,7 @@ import Users from "./pages/Users";
 import NotFound from "./pages/NotFound";
 import PrivateRoute from "./components/PrivateRoute"; // Adjust the import path as necessary
 import Notifications from "./pages/Notifications";
+import Settings from "@/pages/Settings";
 
 const queryClient = new QueryClient();
 
@@ -32,7 +33,7 @@ const App = () => (
               {/* Placeholder routes that will use Dashboard layout */}
               <Route path="/schedules" element={<Dashboard />} />
               <Route path="/payouts" element={<Dashboard />} />
-              <Route path="/settings" element={<Dashboard />} />
+             <Route path="/settings" element={<Settings />} />
             </Route>
             {/* Catch-all for 404 */}
             <Route path="*" element={<NotFound />} />
